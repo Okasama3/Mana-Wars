@@ -27,8 +27,8 @@ export function translate(s){
 const sections=["build_menu","chat","effects","events_display","game_info_modal","game_settings","graphics_setting","help_modal","leaderboard","onboarding","player_panel","scenario_editor","send_gold_modal","tutorial","unit_type","user_setting"];
 function walk(o){for(const k of Object.keys(o)){if(typeof o[k]==="string")o[k]=translate(o[k]);else if(o[k]&&typeof o[k]==="object")walk(o[k]);}}
 for(const section of sections)if(lang[section])walk(lang[section]);
-lang.main.title="Medieval Front (DRAFT)";
-if(lang.onboarding){lang.onboarding.intro_title="Welcome to Medieval Front";lang.onboarding.intro_body="Expand your kingdom, gather Siphoned Mana and conquer rival realms.";}
+lang.main.title="Mana Wars (DRAFT)";
+if(lang.onboarding){lang.onboarding.intro_title="Welcome to Mana Wars";lang.onboarding.intro_body="Expand your kingdom, gather Siphoned Mana and conquer rival realms.";}
 writeFileSync(path,JSON.stringify(lang,null,2)+"\n");
 const shader=resolve(dest,"src/client/render/gl/shaders/railroad/railroad.frag.glsl");
 let glsl=readFileSync(shader,"utf8");
@@ -36,6 +36,6 @@ if(!glsl.includes("bool detailMode = uZoom >= uRailDetailZoom;"))throw Error("Un
 glsl=glsl.replace("bool detailMode = uZoom >= uRailDetailZoom;","bool detailMode = false;").replace("if (highlighted) railColor =","railColor = vec3(0.52, 0.39, 0.24);\n    if (highlighted) railColor =").replace("vec3 bridgeColor = vec3(0.773, 0.271, 0.282);","vec3 bridgeColor = vec3(0.43, 0.31, 0.20);");
 writeFileSync(shader,glsl);
 const html=resolve(dest,"index.html");
-writeFileSync(html,readFileSync(html,"utf8").replace("OpenFront (ALPHA)","Medieval Front (DRAFT)"));
+writeFileSync(html,readFileSync(html,"utf8").replace("OpenFront (ALPHA)","Mana Wars (DRAFT)"));
 mkdirSync(resolve(dest,"proprietary"),{recursive:true}); // empty directory only; no restricted assets
 console.log("Prepared draft. Upstream license and credits remain intact. Missing asset references and service isolation still need integration work.");
