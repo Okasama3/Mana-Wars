@@ -1,10 +1,22 @@
 # Mana Wars
 
-Non-commercial, single-player medieval fantasy conquest game built on OpenFrontIO. The current playable version is a standalone browser game (v0.0.40).
+Non-commercial, single-player medieval fantasy conquest game built on OpenFrontIO. The current playable version is a standalone browser game (v0.1).
 
 **Play:** https://okasama3.github.io/Mana-Wars/
 
 Open `index.html` directly or use GitHub Pages. The upstream preparation workflow below is retained for historical development purposes and is not required to play.
+
+## Current game
+
+- Skirmish: four AI difficulty levels, configurable rivals, procedural and geographic maps.
+- Campaign: guided First Conquest tutorial and Alexander the Great scenario.
+- Economy: Mana Siphons, allied maritime trade, Academies, research and permanent vassal alliances.
+- Victory: territorial conquest or diplomatic submission in Skirmish; mission-specific goals in Campaign.
+- Heraldry: selectable flags and matching territorial colours.
+
+## Engine regression and simulation
+
+Run `node scripts/simulate-v01.mjs` to reproduce ten seeded headless matches. The harness uses a 320×208 simplified battlefield, scales placement spacing and coast width, and controls the player with the AI routine. Each run stops when a kingdom reaches 75% of land, only one regular kingdom remains, or 600 simulated seconds elapse. Rendering, browser interaction and the periodic autonomous invasion scheduler are excluded. Timing is environment-dependent; results are not production-resolution FPS benchmarks or human win rates.
 
 ## Legacy upstream preparation (optional)
 
